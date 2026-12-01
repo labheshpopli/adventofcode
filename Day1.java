@@ -1,38 +1,49 @@
-import java.util.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Day1 {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        int[] ids = readIds("inputday1.txt");
 
-        int[] ids = {
-            57, 57, 55, 57, 76, 78, 57,
-            45, 43, 78, 43, 76, 43, 78,
-            57, 45, 57, 76, 43, 43, 76
-        };
+        // int[] ids = {
+        //     57, 57, 55, 57, 76, 78, 57,
+        //     45, 43, 78, 43, 76, 43, 78,
+        //     57, 45, 57, 76, 43, 43, 76
+        // };
 
-        // Count how often each ID appears
         Map<Integer, Integer> frequency = new HashMap<>();
-
         for (int id : ids) {
             frequency.put(id, frequency.getOrDefault(id, 0) + 1);
         }
 
-        // Sort IDs by frequency, highest first
         List<Integer> sortedIds = new ArrayList<>(frequency.keySet());
-
-        sortedIds.sort((a, b) ->
-            Integer.compare(frequency.get(b), frequency.get(a))
+        sortedIds.sort((first, second) ->
+                Integer.compare(frequency.get(second), frequency.get(first))
         );
 
-        // Get the three most common IDs
         int first = sortedIds.get(0);
         int second = sortedIds.get(1);
         int third = sortedIds.get(2);
 
         long result = (long) first * second * third;
 
-        System.out.println("Top 3 IDs: "
-                + first + ", " + second + ", " + third);
-
+        System.out.println("Top 3 IDs: " + first + ", " + second + ", " + third);
         System.out.println("Result: " + result);
+    }
+
+    private static int[] readIds(String fileName) throws Exception {
+        String input = Files.readString(Path.of(fileName)).trim();
+        String[] values = input.split(",");
+        int[] ids = new int[values.length];
+
+        for (int index = 0; index < values.length; index++) {
+            ids[index] = Integer.parseInt(values[index].trim());
+        }
+
+        return ids;
     }
 }
