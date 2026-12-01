@@ -7,14 +7,22 @@ import java.util.Map;
 
 public class Day1 {
     public static void main(String[] args) throws Exception {
+        int[] sampleIds = {
+            57, 57, 55, 57, 76, 78, 57,
+            45, 43, 78, 43, 76, 43, 78,
+            57, 45, 57, 76, 43, 43, 76
+        };
+
+        System.out.println("Sample IDs:");
+        printTopThree(sampleIds);
+
         int[] ids = readIds("inputday1.txt");
 
-        // int[] ids = {
-        //     57, 57, 55, 57, 76, 78, 57,
-        //     45, 43, 78, 43, 76, 43, 78,
-        //     57, 45, 57, 76, 43, 43, 76
-        // };
+        System.out.println("inputday1.txt:");
+        printTopThree(ids);
+    }
 
+    private static void printTopThree(int[] ids) {
         Map<Integer, Integer> frequency = new HashMap<>();
         for (int id : ids) {
             frequency.put(id, frequency.getOrDefault(id, 0) + 1);
