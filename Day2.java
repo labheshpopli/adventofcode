@@ -1,8 +1,11 @@
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class Day2 {
-    public static int findDistance(String moveSequence) {
+    public static long findDistance(String moveSequence) {
         String movingSeq = "roygbv";
         int currentPos = 0;
-        int totalDistance = 0;
+        long totalDistance = 0;
 
         for (char nextMove : moveSequence.toCharArray()) {
             int nextPos = movingSeq.indexOf(nextMove);
@@ -17,10 +20,17 @@ public class Day2 {
         return totalDistance;
     }
 
-    public static void main(String[] args) {
+    private static String readInput(String fileName) throws Exception {
+        return Files.readString(Path.of(fileName)).trim();
+    }
+
+    public static void main(String[] args) throws Exception {
         System.out.println(findDistance("obbvb")); // 16
         System.out.println(findDistance("roygbv")); // 11
         System.out.println(findDistance("vbgyor")); // 30
         System.out.println(findDistance("vvvvvv")); // 35
+
+        String moveSequence = readInput("inputday2.txt");
+        System.out.println(findDistance(moveSequence));
     }
 }
