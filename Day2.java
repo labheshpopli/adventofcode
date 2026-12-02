@@ -2,38 +2,26 @@ public class Day2 {
     public static int findDistance(String moveSequence) {
 
         String movingSeq = "roygbv";
-        int current = 0;
+        int currentPos = 0;
         long totalDistance = 0;
 
-        for (char instruction : program.toCharArray()) {
-
-            int next = colors.indexOf(instruction);
-
-            if (next == -1) {
-                throw new IllegalArgumentException(
-                    "Invalid waypoint color: " + instruction
-                );
-            }
-
-            int distance = (next - current + 6) % 6;
-
-            // Same color means going to the NEXT occurrence
+        for (char nextMove : moveSequence.toCharArray()) {
+            int nextPos = movingSeq.indexOf(nextMove);
+            int distance = (nextPos - currentPos + 6) % 6;
             if (distance == 0) {
                 distance = 6;
             }
-
             totalDistance += distance;
-            current = next;
+            currentPos = nextPos;
         }
-
         return totalDistance;
     }
 
     public static void main(String[] args) {
 
-        System.out.println(calculateDistance("obbvb"));   // 16
-        System.out.println(calculateDistance("roygbv"));  // 11
-        System.out.println(calculateDistance("vbgyor"));  // 30
-        System.out.println(calculateDistance("vvvvvv"));  // 35
+        System.out.println(findDistance("obbvb"));   // 16
+        System.out.println(findDistance("roygbv"));  // 11
+        System.out.println(findDistance("vbgyor"));  // 30
+        System.out.println(findDistance("vvvvvv"));  // 35
     }
 }
