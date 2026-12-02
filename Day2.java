@@ -1,8 +1,8 @@
 public class Day2 {
-    public static long findDistance(String moveSequence) {
+    public static int findDistance(String moveSequence) {
         String movingSeq = "roygbv";
         int currentPos = 0;
-        long totalDistance = 0;
+        int totalDistance = 0;
 
         for (char nextMove : moveSequence.toCharArray()) {
             int nextPos = movingSeq.indexOf(nextMove);
