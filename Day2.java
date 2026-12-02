@@ -26,7 +26,7 @@ public class Day2 {
         return Files.readString(Path.of(fileName)).trim();
     }
 
-    public static long findMaximumDistance(String moveSequence) {
+    public static int findMaximumDistance(String moveSequence) {
         String colors = "roygbv";
         int[] remaining = new int[colors.length()];
 
@@ -37,12 +37,12 @@ public class Day2 {
             }
         }
 
-        Map<String, Long> memo = new HashMap<>();
+        Map<String, Integer> memo = new HashMap<>();
         return maximumDistance(0, remaining, colors, memo);
     }
 
-    private static long maximumDistance(int currentPos, int[] remaining,
-                                        String colors, Map<String, Long> memo) {
+    private static int maximumDistance(int currentPos, int[] remaining,
+                                       String colors, Map<String, Integer> memo) {
         boolean hasRemaining = false;
         StringBuilder key = new StringBuilder(currentPos + ":");
 
@@ -62,7 +62,7 @@ public class Day2 {
             return memo.get(state);
         }
 
-        long maximum = 0;
+        int maximum = 0;
         for (int nextPos = 0; nextPos < remaining.length; nextPos++) {
             if (remaining[nextPos] == 0) {
                 continue;
@@ -74,7 +74,7 @@ public class Day2 {
                 distance = 6;
             }
 
-            long candidate = distance
+            int candidate = distance
                     + maximumDistance(nextPos, remaining, colors, memo);
             remaining[nextPos]++;
 
