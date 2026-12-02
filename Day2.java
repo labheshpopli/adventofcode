@@ -3,7 +3,7 @@ public class Day2 {
 
         String movingSeq = "roygbv";
         int currentPos = 0;
-        long totalDistance = 0;
+        int totalDistance = 0;
 
         for (char nextMove : moveSequence.toCharArray()) {
             int nextPos = movingSeq.indexOf(nextMove);
