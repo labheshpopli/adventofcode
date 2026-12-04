@@ -35,6 +35,50 @@ public class Day3 {
         return squares;
     }
 
+    public static long countRotatedSquares(String[] grid) {
+        int rows = grid.length;
+        int cols = grid[0].length();
+        long orientedSquares = 0;
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r].charAt(c) != '#') {
+                    continue;
+                }
+
+                for (int rowChange = -(rows - 1); rowChange <= rows - 1; rowChange++) {
+                    for (int colChange = -(cols - 1); colChange <= cols - 1; colChange++) {
+                        if (rowChange == 0 && colChange == 0) {
+                            continue;
+                        }
+
+                        int adjacentRow = r + rowChange;
+                        int adjacentCol = c + colChange;
+                        int perpendicularRow = r - colChange;
+                        int perpendicularCol = c + rowChange;
+                        int oppositeRow = r + rowChange - colChange;
+                        int oppositeCol = c + rowChange + colChange;
+
+                        if (isTree(grid, adjacentRow, adjacentCol) &&
+                            isTree(grid, perpendicularRow, perpendicularCol) &&
+                            isTree(grid, oppositeRow, oppositeCol)) {
+                            orientedSquares++;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Each square is encountered from each corner in two orientations.
+        return orientedSquares / 8;
+    }
+
+    private static boolean isTree(String[] grid, int row, int col) {
+        return row >= 0 && row < grid.length &&
+                col >= 0 && col < grid[row].length() &&
+                grid[row].charAt(col) == '#';
+    }
+
     public static void main(String[] args) {
 
         String[] grid = {
@@ -45,6 +89,7 @@ public class Day3 {
             "#.#.#"
         };
 
-        System.out.println("Number of squares = " + countSquares(grid));
+        System.out.println("Number of axis-aligned squares = " + countSquares(grid));
+        System.out.println("Number of squares including rotated = " + countRotatedSquares(grid));
     }
 }
