@@ -1,4 +1,7 @@
-import java.util.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Day3 {
 
@@ -36,35 +39,35 @@ public class Day3 {
     }
 
     public static long countRotatedSquares(String[] grid) {
-        int rows = grid.length;
-        int cols = grid[0].length();
-        long orientedSquares = 0;
+        List<int[]> treeCells = new ArrayList<>();
+        for (int row = 0; row < grid.length; row++) {
+            for (int col = 0; col < grid[row].length(); col++) {
+                if (grid[row].charAt(col) == '#') {
+                    treeCells.add(new int[] {row, col});
+                }
+            }
+        }
 
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (grid[r].charAt(c) != '#') {
+        long orientedSquares = 0;
+        for (int[] corner : treeCells) {
+            int row = corner[0];
+            int col = corner[1];
+
+            for (int[] adjacent : treeCells) {
+                int rowChange = adjacent[0] - row;
+                int colChange = adjacent[1] - col;
+                if (rowChange == 0 && colChange == 0) {
                     continue;
                 }
 
-                for (int rowChange = -(rows - 1); rowChange <= rows - 1; rowChange++) {
-                    for (int colChange = -(cols - 1); colChange <= cols - 1; colChange++) {
-                        if (rowChange == 0 && colChange == 0) {
-                            continue;
-                        }
+                int perpendicularRow = row - colChange;
+                int perpendicularCol = col + rowChange;
+                int oppositeRow = adjacent[0] - colChange;
+                int oppositeCol = adjacent[1] + rowChange;
 
-                        int adjacentRow = r + rowChange;
-                        int adjacentCol = c + colChange;
-                        int perpendicularRow = r - colChange;
-                        int perpendicularCol = c + rowChange;
-                        int oppositeRow = r + rowChange - colChange;
-                        int oppositeCol = c + rowChange + colChange;
-
-                        if (isTree(grid, adjacentRow, adjacentCol) &&
-                            isTree(grid, perpendicularRow, perpendicularCol) &&
-                            isTree(grid, oppositeRow, oppositeCol)) {
-                            orientedSquares++;
-                        }
-                    }
+                if (isTree(grid, perpendicularRow, perpendicularCol) &&
+                    isTree(grid, oppositeRow, oppositeCol)) {
+                    orientedSquares++;
                 }
             }
         }
@@ -79,17 +82,11 @@ public class Day3 {
                 grid[row].charAt(col) == '#';
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        String[] grid = Files.readAllLines(Path.of("inputday3.txt"))
+                .toArray(new String[0]);
 
-        String[] grid = {
-            "#.#.#",
-            ".....",
-            "#.#.#",
-            ".....",
-            "#.#.#"
-        };
-
-        System.out.println("Number of axis-aligned squares = " + countSquares(grid));
-        System.out.println("Number of squares including rotated = " + countRotatedSquares(grid));
+        System.out.println("Number of squares including rotated = "
+                + countRotatedSquares(grid));
     }
 }
