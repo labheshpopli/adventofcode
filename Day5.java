@@ -3,47 +3,57 @@ import java.util.*;
 public class Day5 {
 
     public static long calculateSum(String[] buttons) {
-        Set<Long> visited = new HashSet<>();
-        Set<Long> current = new HashSet<>();
 
-        visited.add(0L);
-        current.add(0L);
+        boolean[] visited = new boolean[10000];
+        Queue<Integer> queue = new LinkedList<>();
 
-        // Maximum 3 button presses
-        for (int press = 1; press <= 3; press++) {
-            Set<Long> next = new HashSet<>();
-
-            for (long value : current) {
-                for (String button : buttons) {
-                    long newValue = applyButton(value, button);
-
-                    next.add(newValue);
-                    visited.add(newValue);
-                }
-            }
-
-            current = next;
-        }
+        visited[0] = true;
+        queue.add(0);
 
         long sum = 0;
+        int count = 0;
 
-        for (long value : visited) {
-            sum += value;
+        while (!queue.isEmpty()) {
+
+            int current = queue.poll();
+
+            sum += current;
+            count++;
+
+            for (String button : buttons) {
+
+                long next = applyButton(current, button);
+
+                // Screen supports only 4 digits
+                if (next > 9999 || next < 0) {
+                    continue;
+                }
+
+                int newValue = (int) next;
+
+                if (!visited[newValue]) {
+                    visited[newValue] = true;
+                    queue.add(newValue);
+                }
+            }
         }
+
+        System.out.println("Distinct numbers: " + count);
 
         return sum;
     }
 
-    private static long applyButton(long value, String button) {
+    public static long applyButton(long value, String button) {
 
         // Backspace
         if (button.equals("bksp")) {
             return value / 10;
         }
 
-        // Octal conversion
+        // Convert decimal to octal
         if (button.equals("oct")) {
-            return Long.parseLong(Long.toOctalString(value));
+            String octal = Long.toOctalString(value);
+            return Long.parseLong(octal);
         }
 
         // Multiplication
@@ -58,20 +68,18 @@ public class Day5 {
             return value / divisor;
         }
 
-        // Digit replacement
+        // Replace digits
         if (button.contains("->")) {
+
             String[] parts = button.split("->");
 
-            String oldDigit = parts[0];
-            String newDigit = parts[1];
-
             String result = Long.toString(value)
-                    .replace(oldDigit, newDigit);
+                    .replace(parts[0], parts[1]);
 
             return Long.parseLong(result);
         }
 
-        // Append number
+        // Append digit
         if (value == 0) {
             return Long.parseLong(button);
         }
@@ -82,12 +90,15 @@ public class Day5 {
     public static void main(String[] args) {
 
         String[] buttons = {
-            "9",
-            "*9",
-            "/2",
-            "1->9",
+            "6",
             "oct",
-            "bksp"
+            "*5",
+            "0->3",
+            "1->9",
+            "*9",
+            "bksp",
+            "/2",
+            "9"
         };
 
         long result = calculateSum(buttons);
